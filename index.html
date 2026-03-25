@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDSF & Biology — Quiz Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --border: #1e2d40;
+    --gold: #d4a853;
+    --gold2: #f0c96e;
+    --text: #e8e4d9;
+    --muted: #7a8499;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Background grid */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(212,168,83,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,83,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+header {
+text-align: center;
+padding: 80px 20px 50px;
+position: relative;
+z-index:1;
+}
+.bismillah {
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+color: var(–gold);
+letter-spacing: 0.3em;
+text-transform: uppercase;
+margin-bottom: 24px;
+opacity: 0.8;
+}
+header h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.4rem, 6vw, 4.5rem);
+font-weight: 900;
+line-height: 1.05;
+background: linear-gradient(135deg, var(–gold), var(–gold2), var(–gold));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 16px;
+animation: fadeDown 0.9s ease both;
+}
+header p {
+color: var(–muted);
+font-size: 1.05rem;
+font-weight: 300;
+animation: fadeDown 0.9s 0.15s ease both;
+}
+@keyframes fadeDown {
+from { opacity:0; transform:translateY(-20px); }
+to { opacity:1; transform:translateY(0); }
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 20px;
+max-width: 1100px;
+margin: 0 auto;
+padding: 20px 24px 80px;
+position: relative;
+z-index:1;
+}
+
+.card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 32px 28px;
+cursor: pointer;
+text-decoration: none;
+color: inherit;
+display: block;
+position: relative;
+overflow: hidden;
+transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+animation: fadeUp 0.7s ease both;
+}
+.card::before {
+content:’’;
+position:absolute;
+inset:0;
+background: linear-gradient(135deg, rgba(212,168,83,0.07), transparent 60%);
+opacity:0;
+transition: opacity 0.3s;
+}
+.card:hover { transform:translateY(-6px); border-color: var(–gold); box-shadow: 0 20px 50px rgba(212,168,83,0.12); }
+.card:hover::before { opacity:1; }
+
+@keyframes fadeUp {
+from { opacity:0; transform:translateY(30px); }
+to { opacity:1; transform:translateY(0); }
+}
+.card:nth-child(1){animation-delay:0.1s}
+.card:nth-child(2){animation-delay:0.18s}
+.card:nth-child(3){animation-delay:0.26s}
+.card:nth-child(4){animation-delay:0.34s}
+.card:nth-child(5){animation-delay:0.42s}
+.card:nth-child(6){animation-delay:0.50s}
+.card:nth-child(7){animation-delay:0.58s}
+.card:nth-child(8){animation-delay:0.66s}
+
+.card-icon { font-size: 2.4rem; margin-bottom: 14px; display:block; }
+.card-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.35rem;
+font-weight: 700;
+color: var(–text);
+margin-bottom: 8px;
+}
+.card-desc {
+font-size: 0.85rem;
+color: var(–muted);
+line-height: 1.6;
+margin-bottom: 20px;
+}
+.card-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 0.82rem;
+font-weight: 500;
+color: var(–gold);
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+.card-btn svg { width:14px; height:14px; transition: transform 0.2s; }
+.card:hover .card-btn svg { transform: translateX(4px); }
+
+footer {
+text-align:center;
+padding: 30px;
+color: var(–muted);
+font-size:0.82rem;
+position:relative;
+z-index:1;
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="bismillah">✦ In the Name of Allah ✦</div>
+  <h1>HDSF &amp; Biology<br>Quiz Hub</h1>
+  <p>Past paper questions — all subjects in one place</p>
+</header>
+
+<div class="grid">
+  <a class="card" href="anatomy-quiz.html">
+    <span class="card-icon">🦴</span>
+    <div class="card-title">Anatomy</div>
+    <div class="card-desc">Introduction, Axial & Appendicular Skeleton, Respiratory, Joints, Digestive, Nervous, Cardiovascular, Muscular, Genitourinary Systems</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="physiology-quiz.html">
+    <span class="card-icon">🫀</span>
+    <div class="card-title">Physiology</div>
+    <div class="card-desc">Cell transport, Hormones, Blood, Nervous physiology, Nutrition, Metabolism, Homeostasis & Feedback mechanisms</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="embryology-quiz.html">
+    <span class="card-icon">👶</span>
+    <div class="card-title">Embryology</div>
+    <div class="card-desc">Fertilization, Cleavage, Implantation, Bilaminar & Trilaminar disc, Week-by-week development, Neural tube defects</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="genetics-quiz.html">
+    <span class="card-icon">🧬</span>
+    <div class="card-title">Genetics</div>
+    <div class="card-desc">Chromosomal disorders, Inheritance patterns, Hemophilia, Thalassemia, Color blindness, Genetic diseases & mutations</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="microbiology-quiz.html">
+    <span class="card-icon">🦠</span>
+    <div class="card-title">Microbiology</div>
+    <div class="card-desc">Bacteria, Viruses, Fungi, Parasites (Nematodes, Trematodes, Cestodes), Antibiotics, Gram staining, Pathogenicity</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="cellbiology-quiz.html">
+    <span class="card-icon">🔬</span>
+    <div class="card-title">Cell Biology</div>
+    <div class="card-desc">Cell cycle, Mitosis & Meiosis, Cell organelles, Cell membrane, Transport mechanisms, Chromatin & DNA packaging</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="histology-quiz.html">
+    <span class="card-icon">🫁</span>
+    <div class="card-title">Histology</div>
+    <div class="card-desc">Epithelial tissues, Connective tissues, Bone & Cartilage histology, Nervous tissue, Muscle tissue types</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+
+  <a class="card" href="molecularbiology-quiz.html">
+    <span class="card-icon">🧪</span>
+    <div class="card-title">Molecular Biology</div>
+    <div class="card-desc">DNA replication, Transcription, Translation, Gene expression, Mutations, Recombinant DNA technology, Epigenetics</div>
+    <span class="card-btn">Start Quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+  </a>
+</div>
+
+<footer>Prepared by Abdulsalam Jalal — HDSF &amp; Biology Past Papers &nbsp;|&nbsp; {{ Alhamdulillah }}</footer>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomy Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0e1a;--card:#111827;--border:#1e2d40;
+    --accent:#d4a853;--text:#e8e4d9;--muted:#7a8499;
+    --correct:#2ecc71;--wrong:#e74c3c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🦴 Anatomy</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🦴</span>
+  <h1>Anatomy</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Where is superficial fascia located?", "opts": ["Under skin as fatty tissue", "Deep to muscle", "Within bone periosteum", "Between muscle layers"], "ans": "Under skin as fatty tissue"}, {"q": "Which is correct about superficial fascia?", "opts": ["Fatty layer directly under the skin", "Found deep to deep fascia", "Surrounds individual muscles", "Lines body cavities"], "ans": "Fatty layer directly under the skin"}, {"q": "A structure is anterior to another when it is...", "opts": ["In front of it", "Behind it", "Above it", "Below it"], "ans": "In front of it"}, {"q": "Adduction is...", "opts": ["Movement of a part toward the midline in coronal plane", "Movement away from midline", "Rotation around long axis", "Movement in sagittal plane"], "ans": "Movement of a part toward the midline in coronal plane"}, {"q": "What type of fascia is found in the parotid gland?", "opts": ["Investing fascia", "Superficial fascia", "Visceral fascia", "Subserous fascia"], "ans": "Investing fascia"}, {"q": "A bone within a tendon is called?", "opts": ["Sesamoid bone", "Sutural bone", "Wormian bone", "Pneumatic bone"], "ans": "Sesamoid bone"}, {"q": "The transverse process of thoracic vertebrae articulates with:", "opts": ["Tubercle of the rib", "Head of the rib", "Neck of the rib", "Angle of the rib", "Body of the rib"], "ans": "Tubercle of the rib"}, {"q": "Which feature do ALL cervical vertebrae have?", "opts": ["Transverse foramen", "Bifidus spine", "They all have an arch", "They all have a body"], "ans": "Transverse foramen"}, {"q": "The shaft of a bone that lies in the core is also called?", "opts": ["Diaphysis", "Epiphysis", "Metaphysis", "Periosteum"], "ans": "Diaphysis"}, {"q": "Which of the following is a cranial (not facial) bone?", "opts": ["Temporal bone", "Zygomatic bone", "Nasal bone", "Maxilla"], "ans": "Temporal bone"}, {"q": "The tubercle of the ribs articulates with the:", "opts": ["Transverse process", "Body of vertebra", "Spinous process", "Lamina"], "ans": "Transverse process"}, {"q": "Medial and lateral malleolus articulate with:", "opts": ["Talus", "Calcaneus", "Navicular", "Cuboid"], "ans": "Talus"}, {"q": "The trachea splits into two branches at:", "opts": ["Carina", "Larynx", "Bronchioles", "Epiglottis"], "ans": "Carina"}, {"q": "What is located between the lungs?", "opts": ["Mediastinum", "Pleural cavity", "Pericardium", "Peritoneum"], "ans": "Mediastinum"}, {"q": "The auditory tube connects:", "opts": ["Middle ear to the nasopharynx", "Outer ear to middle ear", "Inner ear to throat", "Nasopharynx to trachea"], "ans": "Middle ear to the nasopharynx"}, {"q": "The palatine tonsil is located at:", "opts": ["Lateral wall of Oro-pharynx", "Posterior wall of nasopharynx", "Floor of mouth", "Root of tongue"], "ans": "Lateral wall of Oro-pharynx"}, {"q": "The most important muscle of inhalation is:", "opts": ["Diaphragm", "External intercostals", "Sternocleidomastoid", "Scalene muscles"], "ans": "Diaphragm"}, {"q": "Cricoid cartilage is located at:", "opts": ["C6", "C4", "T1", "C3"], "ans": "C6"}, {"q": "During excessive abduction/lateral rotation, the head of humerus moves:", "opts": ["Inferiorly", "Superiorly", "Medially", "Anteriorly"], "ans": "Inferiorly"}, {"q": "Ellipsoid joints perform all the following EXCEPT:", "opts": ["Rotation", "Flexion", "Extension", "Abduction"], "ans": "Rotation"}, {"q": "The clavicle articulates with which part of the sternum?", "opts": ["Manubrium", "Body", "Xiphoid process", "Costal cartilage"], "ans": "Manubrium"}, {"q": "The superior tibiofibular joint is:", "opts": ["Gliding", "Uniaxial", "Biaxial", "Multiaxial", "Fibrous"], "ans": "Gliding"}, {"q": "The movement of the radio-ulnar joints is:", "opts": ["Supination and pronation", "Flexion and extension", "Abduction and adduction", "Rotation only"], "ans": "Supination and pronation"}, {"q": "Hip joint is:", "opts": ["Multi-axial joint", "Uniaxial joint", "Biaxial joint", "Gliding joint"], "ans": "Multi-axial joint"}, {"q": "Head of humerus articulates with:", "opts": ["Glenoid cavity", "Acetabulum", "Olecranon fossa", "Coracoid process"], "ans": "Glenoid cavity"}, {"q": "Inferior radioulnar joint is stabilized by:", "opts": ["Articular disk", "Ulnar collateral ligament", "Radial collateral ligament", "Interosseous membrane"], "ans": "Articular disk"}, {"q": "The appendix base is located:", "opts": ["One third way up joining right ASIS to umbilicus", "Left iliac fossa", "Below umbilicus midline", "Right hypochondrium"], "ans": "One third way up joining right ASIS to umbilicus"}, {"q": "Greater omentum attaches stomach to:", "opts": ["Transverse colon", "Ascending colon", "Descending colon", "Sigmoid colon"], "ans": "Transverse colon"}, {"q": "The liver is divided into right and left lobes by:", "opts": ["Falciform ligament", "Round ligament", "Lesser omentum", "Hepatic veins"], "ans": "Falciform ligament"}, {"q": "Rectum continues as:", "opts": ["Anal canal", "Sigmoid colon", "Descending colon", "Cecum"], "ans": "Anal canal"}, {"q": "Bile is stored in:", "opts": ["Gall bladder", "Liver", "Common bile duct", "Duodenum"], "ans": "Gall bladder"}, {"q": "Cystic duct joins common hepatic duct to form:", "opts": ["Common bile duct", "Pancreatic duct", "Hepatic duct", "Ampulla of Vater"], "ans": "Common bile duct"}, {"q": "Which organ is intraperitoneal?", "opts": ["Stomach", "Duodenum", "Kidneys", "Pancreas"], "ans": "Stomach"}, {"q": "Parotid gland opens into:", "opts": ["Mouth vestibule opposite 2nd upper molar", "Floor of mouth", "Sublingual fold", "Soft palate"], "ans": "Mouth vestibule opposite 2nd upper molar"}, {"q": "Which is a retroperitoneal organ?", "opts": ["Duodenum", "Stomach", "Jejunum", "Transverse colon"], "ans": "Duodenum"}, {"q": "Rectum is continuation of:", "opts": ["Sigmoid colon", "Descending colon", "Cecum", "Ascending colon"], "ans": "Sigmoid colon"}, {"q": "Which is retroperitoneal?", "opts": ["Ascending colon", "Stomach", "Jejunum", "Transverse colon"], "ans": "Ascending colon"}, {"q": "The pancreas lies:", "opts": ["Behind the stomach", "In front of stomach", "Below stomach", "Above stomach"], "ans": "Behind the stomach"}, {"q": "Which is correct about the appendix location?", "opts": ["It is retrocecal", "It is pelvic", "It is subcecal", "It is paracolic"], "ans": "It is retrocecal"}, {"q": "Peritoneal cavity:", "opts": ["Contains only fluid", "Contains organs", "Is a solid space", "Contains blood vessels"], "ans": "Contains only fluid"}, {"q": "Which is a peritoneal organ?", "opts": ["Jejunum", "Duodenum", "Kidney", "Pancreas"], "ans": "Jejunum"}, {"q": "What attaches the small intestine to the posterior wall of abdomen?", "opts": ["Mesentery", "Greater omentum", "Lesser omentum", "Falciform ligament"], "ans": "Mesentery"}, {"q": "Sally understands speech but can't produce sounds — defective area?", "opts": ["Broca's Area", "Wernicke's Area", "Motor cortex", "Cerebellum"], "ans": "Broca's Area"}, {"q": "Ventral ramus is:", "opts": ["Mixed nerve", "Sensory only", "Motor only", "Autonomic only"], "ans": "Mixed nerve"}, {"q": "Fight or flight is controlled by which CNS part?", "opts": ["Sympathetic system", "Parasympathetic system", "Somatic nervous system", "Cerebellum"], "ans": "Sympathetic system"}, {"q": "White matter refers to myelinated axons in?", "opts": ["CNS", "PNS", "Both CNS and PNS", "Neither"], "ans": "CNS"}, {"q": "Only sensory (afferent) nerve fibers are present in?", "opts": ["Dorsal root", "Ventral root", "Mixed nerve", "Cranial nerve"], "ans": "Dorsal root"}, {"q": "Sympathetic trunk has how many white rami communicants?", "opts": ["14", "8", "31", "12"], "ans": "14"}, {"q": "Accumulation of cell bodies in PNS is called?", "opts": ["Ganglia", "Nucleus", "Fascicle", "Tract"], "ans": "Ganglia"}, {"q": "The pacemaker node is?", "opts": ["Sinoatrial node", "AV node", "Bundle of His", "Purkinje fibers"], "ans": "Sinoatrial node"}, {"q": "Cells connecting between neurons are?", "opts": ["Interneurons", "Efferent neurons", "Afferent neurons", "Neuroglia"], "ans": "Interneurons"}, {"q": "Surgical neck of humerus is associated with:", "opts": ["Axillary nerve", "Radial nerve", "Musculocutaneous nerve", "Ulnar nerve"], "ans": "Axillary nerve"}, {"q": "Nucleus of parasympathetic ganglion is located in:", "opts": ["Lateral S2-S3-S4", "Lateral C4-C7", "Lateral S3-S4-S5", "Lateral S4-S3-S2"], "ans": "Lateral S2-S3-S4"}, {"q": "Muscle responsible for facial expression — innervated by facial nerve:", "opts": ["Frontalis", "Masseter", "Temporalis", "Buccinator"], "ans": "Frontalis"}, {"q": "Patient can't open eyelid — which nerve is defected?", "opts": ["Superior division of oculomotor", "Trochlear", "Abducens", "Facial nerve"], "ans": "Superior division of oculomotor"}, {"q": "Precentral gyrus is:", "opts": ["Motor area", "Sensory area", "Visual area", "Auditory area"], "ans": "Motor area"}, {"q": "Nerve responsible for shoulder movement?", "opts": ["Accessory nerve CN XI", "Axillary nerve", "Brachial plexus", "Phrenic nerve"], "ans": "Accessory nerve CN XI"}, {"q": "Nerve cells in CNS called:", "opts": ["Nucleus", "Ganglia", "Fascicle", "Bundle"], "ans": "Nucleus"}, {"q": "Coordinates musculoskeletal movement to maintain posture:", "opts": ["Cerebellum", "Cerebrum", "Basal ganglia", "Brainstem"], "ans": "Cerebellum"}, {"q": "Number of cervical nerves:", "opts": ["8", "7", "12", "10"], "ans": "8"}, {"q": "Internal jugular vein is continuation of:", "opts": ["Sigmoid sinus", "Cavernous sinus", "Superior sagittal sinus", "Transverse sinus"], "ans": "Sigmoid sinus"}, {"q": "Apex of heart is formed by:", "opts": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"], "ans": "Left ventricle"}, {"q": "Which increases capacity of the atrium?", "opts": ["Auricle", "Papillary muscle", "Trabeculae carneae", "Pectinate muscle"], "ans": "Auricle"}, {"q": "Prevents backflow from right ventricle to right atrium?", "opts": ["Tricuspid valve", "Bicuspid valve", "Pulmonary valve", "Aortic valve"], "ans": "Tricuspid valve"}, {"q": "Testicular artery is branch of:", "opts": ["Abdominal aorta", "Common iliac artery", "Internal iliac artery", "External iliac artery"], "ans": "Abdominal aorta"}, {"q": "Subclavian vein is:", "opts": ["Continuation of axillary vein", "Tributary of brachial vein", "Branch of internal jugular", "Continuation of cephalic vein"], "ans": "Continuation of axillary vein"}, {"q": "Base of heart is formed by:", "opts": ["Left atrium", "Left ventricle", "Right atrium", "Right ventricle"], "ans": "Left atrium"}, {"q": "Sternocostal surface of heart created by:", "opts": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "ans": "Right ventricle"}, {"q": "Vein draining heart walls:", "opts": ["Coronary sinus", "Great cardiac vein", "Middle cardiac vein", "Small cardiac vein"], "ans": "Coronary sinus"}, {"q": "Heart is located in ____ of the mediastinum:", "opts": ["Middle", "Superior", "Anterior", "Posterior"], "ans": "Middle"}, {"q": "Which muscle is responsible for extension of elbow?", "opts": ["Anconeus", "Biceps", "Brachialis", "Supinator"], "ans": "Anconeus"}, {"q": "The posterior muscle of the wrist is:", "opts": ["Extensor", "Flexor", "Pronator", "Supinator"], "ans": "Extensor"}, {"q": "Facial muscles move:", "opts": ["The skin", "Bone", "Cartilage", "Fascia"], "ans": "The skin"}, {"q": "Smooth muscle is:", "opts": ["Involuntary", "Striated", "Found in heart", "Cells at peripheral"], "ans": "Involuntary"}, {"q": "Muscles of mastication supplied by:", "opts": ["Mandibular division of trigeminal nerve", "Facial nerve", "Glossopharyngeal nerve", "Hypoglossal nerve"], "ans": "Mandibular division of trigeminal nerve"}, {"q": "Superficial posterior forearm muscles arise from:", "opts": ["Lateral epicondyle of humerus", "Medial epicondyle", "Olecranon", "Radial head"], "ans": "Lateral epicondyle of humerus"}, {"q": "Male urethra is approximately:", "opts": ["20 cm", "10 cm", "15 cm", "25 cm"], "ans": "20 cm"}, {"q": "Which part of uterus connects to vagina?", "opts": ["Cervix", "Fundus", "Body", "Isthmus"], "ans": "Cervix"}, {"q": "Primary female sex organ?", "opts": ["Ovaries", "Uterus", "Vagina", "Fallopian tubes"], "ans": "Ovaries"}, {"q": "Not found in spermatic cord:", "opts": ["Epididymis", "Vas deferens", "Testicular artery", "Pampiniform plexus"], "ans": "Epididymis"}, {"q": "Sperm is produced within:", "opts": ["Seminiferous tubules", "Epididymis", "Vas deferens", "Prostate"], "ans": "Seminiferous tubules"}, {"q": "Fertilization occurs in:", "opts": ["Uterine tube", "Uterus", "Ovary", "Vagina"], "ans": "Uterine tube"}, {"q": "Union of vas deferens and seminal vesicle duct forms:", "opts": ["Ejaculatory duct", "Urethra", "Common duct", "Prostatic duct"], "ans": "Ejaculatory duct"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physiology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#3498db;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🫀 Physiology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🫀</span>
+  <h1>Physiology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Glucose and amino acids are mainly transported through cell membrane by:", "opts": ["Facilitated diffusion", "Simple diffusion", "Active transport", "Osmosis"], "ans": "Facilitated diffusion"}, {"q": "When there is no protein in diet, body proteins will:", "opts": ["Degrade", "Increase", "Stay same", "Be stored"], "ans": "Degrade"}, {"q": "Cell membrane is composed of:", "opts": ["Lipids, phospholipids, cholesterol, integral/peripheral proteins, carbohydrates", "Only lipids", "Only proteins", "Water and ions"], "ans": "Lipids, phospholipids, cholesterol, integral/peripheral proteins, carbohydrates"}, {"q": "Nutrient responsible for Ca regulation:", "opts": ["Vitamin D", "Vitamin C", "Calcium", "Phosphorus"], "ans": "Vitamin D"}, {"q": "What causes thermogenesis?", "opts": ["Metabolism (BMR)", "Exercise only", "Shivering only", "Hormones only"], "ans": "Metabolism (BMR)"}, {"q": "A crine that affects neighboring cells:", "opts": ["Paracrine", "Endocrine", "Autocrine", "Juxtacrine"], "ans": "Paracrine"}, {"q": "Alpha cells of pancreas secrete which hormone?", "opts": ["Glucagon", "Insulin", "Somatostatin", "Amylase"], "ans": "Glucagon"}, {"q": "First line of defense — powerful killer that secretes PAF:", "opts": ["Neutrophils", "Lymphocytes", "Monocytes", "Basophils"], "ans": "Neutrophils"}, {"q": "What is the pathway of electrical signals in the heart?", "opts": ["SA node → AV node → Bundle of His → Purkinje fibers", "AV node → SA node → Bundle of His", "Purkinje → SA → AV", "Bundle of His → SA → AV"], "ans": "SA node → AV node → Bundle of His → Purkinje fibers"}, {"q": "High cholesterol in blood may contribute to:", "opts": ["Atherosclerosis", "Diabetes", "Hypertension", "Anemia"], "ans": "Atherosclerosis"}, {"q": "Which type of cell signaling affects neighboring cells?", "opts": ["Paracrine signaling", "Endocrine signaling", "Synaptic signaling", "Autocrine signaling"], "ans": "Paracrine signaling"}, {"q": "60-year-old man with bacterial lung infection — which cells increase?", "opts": ["Neutrophils", "Lymphocytes", "Eosinophils", "Basophils"], "ans": "Neutrophils"}, {"q": "Thermogenesis is:", "opts": ["Metabolic rate", "Only shivering", "Only exercise", "Only fever"], "ans": "Metabolic rate"}, {"q": "Which hormone increases blood sugar — secreted by Alpha cells?", "opts": ["Glucagon", "Insulin", "Cortisol", "Adrenaline"], "ans": "Glucagon"}, {"q": "Cells of epidermis involved in inflammation and immune response:", "opts": ["Langerhans cells", "Melanocytes", "Keratinocytes", "Merkel cells"], "ans": "Langerhans cells"}, {"q": "Includes physical/chemical factors, natural killer cells, inflammation:", "opts": ["Innate immunity", "Adaptive immunity", "Humoral immunity", "Cell-mediated immunity"], "ans": "Innate immunity"}, {"q": "WBCs engulf foreign bodies by:", "opts": ["Phagocytosis", "Pinocytosis", "Endocytosis", "Exocytosis"], "ans": "Phagocytosis"}, {"q": "Produce platelets:", "opts": ["Megakaryocyte", "Erythroblast", "Myeloblast", "Lymphoblast"], "ans": "Megakaryocyte"}, {"q": "Solute flows from high to low concentration by:", "opts": ["Diffusion", "Active transport", "Osmosis", "Filtration"], "ans": "Diffusion"}, {"q": "Myelin sheath in CNS produced by:", "opts": ["Oligodendrocytes", "Schwann cells", "Astrocytes", "Microglia"], "ans": "Oligodendrocytes"}, {"q": "Testosterone is produced by:", "opts": ["Testes", "Ovaries", "Adrenal gland", "Pituitary"], "ans": "Testes"}, {"q": "Cellular signaling affecting distant cells:", "opts": ["Endocrine", "Paracrine", "Autocrine", "Juxtacrine"], "ans": "Endocrine"}, {"q": "Response to change in position of body parts:", "opts": ["Proprioceptors", "Thermoreceptors", "Chemoreceptors", "Photoreceptors"], "ans": "Proprioceptors"}, {"q": "Channel proteins of the cell membrane are:", "opts": ["Integral proteins", "Peripheral proteins", "Glycoproteins", "Lipoproteins"], "ans": "Integral proteins"}, {"q": "Dendrites:", "opts": ["Increase surface area and transmit stimuli toward cell body", "Carry impulses away from cell body", "Produce myelin", "Form ganglia"], "ans": "Increase surface area and transmit stimuli toward cell body"}, {"q": "Most body water is in:", "opts": ["Intracellular fluid", "Blood", "Extracellular fluid", "Interstitial fluid"], "ans": "Intracellular fluid"}, {"q": "Transport maximum reached when all ___ occupied:", "opts": ["Carriers", "Channels", "Receptors", "Transporters"], "ans": "Carriers"}, {"q": "Detoxification of ethanol in liver by:", "opts": ["Smooth endoplasmic reticulum", "Rough endoplasmic reticulum", "Lysosome", "Nucleus"], "ans": "Smooth endoplasmic reticulum"}, {"q": "Gap junctions transport molecules by:", "opts": ["Direct signaling", "Endocrine signaling", "Synaptic signaling", "Paracrine signaling"], "ans": "Direct signaling"}, {"q": "Receptors sensing cell position in body:", "opts": ["Proprioceptors", "Teloreceptors", "Osmoreceptors", "Chemoreceptors"], "ans": "Proprioceptors"}, {"q": "Transport of dietary fats to adipose tissue:", "opts": ["Chylomicrons", "LDL", "HDL", "VLDL"], "ans": "Chylomicrons"}, {"q": "Protein involved in muscle contraction:", "opts": ["Myosin", "Actin only", "Troponin only", "Collagen"], "ans": "Myosin"}, {"q": "Second messenger of non-steroid hormones:", "opts": ["cAMP", "cGMP", "IP3", "DAG"], "ans": "cAMP"}, {"q": "Axons carry impulses:", "opts": ["Away from cell body", "Toward cell body", "Both directions", "Neither direction"], "ans": "Away from cell body"}, {"q": "Short-distance electrical signal:", "opts": ["Graded potential", "Action potential", "Both", "Neither"], "ans": "Graded potential"}, {"q": "Transported by carrier-mediated facilitated diffusion:", "opts": ["Glucose", "Oxygen", "Carbon dioxide", "Water"], "ans": "Glucose"}, {"q": "Plays early role in apoptosis:", "opts": ["Mitochondria", "Nucleus", "Lysosome", "Endoplasmic reticulum"], "ans": "Mitochondria"}, {"q": "First channels opening in depolarization:", "opts": ["Na voltage-gated channel", "K channel", "Ca channel", "Cl channel"], "ans": "Na voltage-gated channel"}, {"q": "Trans fatty acids:", "opts": ["Are hydrogenated and increase risk of heart disease", "Are healthy fats", "Are unsaturated", "Reduce cholesterol"], "ans": "Are hydrogenated and increase risk of heart disease"}, {"q": "Immunity provided by immunoglobulin injections:", "opts": ["Acquired artificial passive immunity", "Natural active immunity", "Innate immunity", "Cell-mediated immunity"], "ans": "Acquired artificial passive immunity"}, {"q": "Glycocalyx acts as:", "opts": ["Molecular signature enabling cell recognition", "Ion channel", "Energy storage", "Structural support"], "ans": "Molecular signature enabling cell recognition"}, {"q": "Cutaneous receptor sensitive to pressure:", "opts": ["Pacinian corpuscle", "Meissner's corpuscle", "Ruffini ending", "Free nerve ending"], "ans": "Pacinian corpuscle"}, {"q": "Blood clotting is an example of:", "opts": ["Positive feedback", "Negative feedback", "Homeostasis", "Equilibrium"], "ans": "Positive feedback"}, {"q": "Hypothalamus response to cold:", "opts": ["Increase voluntary activity", "Decrease metabolic rate", "Vasodilation", "Sweating"], "ans": "Increase voluntary activity"}, {"q": "Insulin is sensitive for:", "opts": ["Hyperglycemia", "Hypoglycemia", "Normal glucose", "Low glucose"], "ans": "Hyperglycemia"}, {"q": "Glucagon is sensitive for:", "opts": ["Hypoglycemia", "Hyperglycemia", "Normal glucose", "High glucose"], "ans": "Hypoglycemia"}, {"q": "Ability of muscle to recoil to resting length:", "opts": ["Elasticity", "Extensibility", "Contractility", "Excitability"], "ans": "Elasticity"}, {"q": "Permanent folds in mucosa and submucosa:", "opts": ["Plicae circulares", "Villi", "Microvilli", "Rugae"], "ans": "Plicae circulares"}, {"q": "Which is an exclusive endocrine gland?", "opts": ["Pituitary gland", "Pancreas", "Liver", "Thymus"], "ans": "Pituitary gland"}, {"q": "Fastest way to provide muscles energy:", "opts": ["Phosphagen system", "Glycogen-lactic acid system", "Aerobic system", "Fat oxidation"], "ans": "Phosphagen system"}, {"q": "Most ATP produced by:", "opts": ["Phosphagen system", "Aerobic system", "Glycolysis", "Gluconeogenesis"], "ans": "Phosphagen system"}, {"q": "Gas exchange between lungs and blood occurs in:", "opts": ["External respiration", "Pulmonary ventilation", "Transport", "Internal respiration"], "ans": "External respiration"}, {"q": "During inhalation:", "opts": ["Both alveolar and intrapleural pressure decrease", "Both increase", "Alveolar increases, intrapleural decreases", "Intrapleural increases, alveolar decreases"], "ans": "Both alveolar and intrapleural pressure decrease"}, {"q": "Hormone secreted by posterior pituitary:", "opts": ["ADH", "GH", "TSH", "ACTH"], "ans": "ADH"}, {"q": "Carbohydrate percentage in a normal diet:", "opts": ["50-60%", "20-30%", "30-40%", "70-80%"], "ans": "50-60%"}, {"q": "Maintenance of blood osmotic pressure is main function of:", "opts": ["Albumin", "Globulin", "Fibrinogen", "Hemoglobin"], "ans": "Albumin"}, {"q": "Bohr's effect:", "opts": ["Decrease affinity of Hemoglobin to bind with O2", "Increase O2 affinity", "CO2 displacement", "pH increase effect"], "ans": "Decrease affinity of Hemoglobin to bind with O2"}, {"q": "Plasma membrane molecule with hydrophilic and hydrophobic end:", "opts": ["Phospholipid", "Cholesterol", "Glycoprotein", "Integral protein"], "ans": "Phospholipid"}, {"q": "Which WBC has major basic protein?", "opts": ["Eosinophils", "Neutrophils", "Basophils", "Lymphocytes"], "ans": "Eosinophils"}, {"q": "G protein activates which enzyme to convert ATP to cAMP?", "opts": ["Adenylate cyclase", "Phospholipase C", "Protein kinase A", "Guanylate cyclase"], "ans": "Adenylate cyclase"}, {"q": "Effector in negative feedback for blood pressure:", "opts": ["Heart and blood vessels", "Baroreceptors", "Hypothalamus", "Adrenal gland"], "ans": "Heart and blood vessels"}, {"q": "Neurotransmitter is released from:", "opts": ["Synaptic vesicle in synaptic end bulb", "Dendrites", "Axon hillock", "Cell body"], "ans": "Synaptic vesicle in synaptic end bulb"}, {"q": "Hormone that binds receptors and directly alters gene expression:", "opts": ["Lipid-soluble hormones", "Water-soluble hormones", "Peptide hormones", "Amine hormones"], "ans": "Lipid-soluble hormones"}, {"q": "Neuroglia that function as phagocytes:", "opts": ["Microglia", "Astrocytes", "Oligodendrocytes", "Ependymal cells"], "ans": "Microglia"}, {"q": "Ketone bodies produced in catabolism of:", "opts": ["Fatty acids", "Carbohydrates", "Proteins", "Glycogen"], "ans": "Fatty acids"}, {"q": "Secondary active transport:", "opts": ["Coupled indirectly to energy source via ion gradient", "Uses ATP directly", "Is passive", "Is simple diffusion"], "ans": "Coupled indirectly to energy source via ion gradient"}, {"q": "Contractile organelles of skeletal muscle:", "opts": ["Myofibrils", "Sarcomeres", "Actin filaments", "Myosin filaments"], "ans": "Myofibrils"}, {"q": "Exchange between blood and tissue:", "opts": ["Internal respiration", "External respiration", "Pulmonary ventilation", "Transport"], "ans": "Internal respiration"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetics Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#9b59b6;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🧬 Genetics</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🧬</span>
+  <h1>Genetics</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "In Turner syndrome, which is NOT happening?", "opts": ["Eye folds", "Short stature", "Streak gonads", "Web neck"], "ans": "Eye folds"}, {"q": "Human gamete (egg/sperm) has how many chromosomes?", "opts": ["23", "46", "22", "24"], "ans": "23"}, {"q": "HbB (Bart's hemoglobin) has:", "opts": ["4 gamma chains", "2 alpha chains", "2 beta chains", "4 beta chains"], "ans": "4 gamma chains"}, {"q": "Down's syndrome:", "opts": ["Extra chromosome 21 (trisomy 21)", "Trisomy 18", "Monosomy X", "Extra Y chromosome"], "ans": "Extra chromosome 21 (trisomy 21)"}, {"q": "Monohybrid ratio:", "opts": ["1:2:1", "3:1", "9:3:3:1", "1:1"], "ans": "1:2:1"}, {"q": "Traits acquired during lifetime passed to offspring:", "opts": ["Inheritance of acquired characteristics", "Mendelian inheritance", "Chromosomal theory", "Epigenetics"], "ans": "Inheritance of acquired characteristics"}, {"q": "Which of the following is NOT quantitative?", "opts": ["Blood type", "Height", "Weight", "IQ"], "ans": "Blood type"}, {"q": "In ichthyosis, deficient enzyme:", "opts": ["Steroid sulfatase", "Tyrosinase", "Phenylalanine hydroxylase", "Hexosaminidase"], "ans": "Steroid sulfatase"}, {"q": "Three deletions in alpha-thalassemia genes causes:", "opts": ["Hemoglobin H", "Bart's disease", "Alpha-thalassemia minor", "Silent carrier"], "ans": "Hemoglobin H"}, {"q": "Genotype for male with hemophilia:", "opts": ["X^hY", "X^HY", "X^hX^h", "X^HX^h"], "ans": "X^hY"}, {"q": "Performationism describes:", "opts": ["Miniature adult inside egg/sperm", "Natural selection", "Genetic drift", "Epigenesis"], "ans": "Miniature adult inside egg/sperm"}, {"q": "Which is NOT a trait of albinism?", "opts": ["Musty odor", "Nystagmus", "Strabismus", "White hair"], "ans": "Musty odor"}, {"q": "AB.CDEFGHI → AB.CDGEFHI mutation type:", "opts": ["Inversion", "Deletion", "Translocation", "Duplication"], "ans": "Inversion"}, {"q": "Prenatal diagnosis — fluid from womb:", "opts": ["Amniocentesis", "Chorionic villus sampling", "Cordocentesis", "Fetoscopy"], "ans": "Amniocentesis"}, {"q": "Cri-du-chat syndrome caused by:", "opts": ["Partial deletion of short arm chromosome 5", "Trisomy 5", "Inversion chromosome 5", "Translocation chromosome 5"], "ans": "Partial deletion of short arm chromosome 5"}, {"q": "Edwards syndrome:", "opts": ["Presence of third chromosome 18 (trisomy 18)", "Trisomy 21", "Trisomy 13", "Monosomy X"], "ans": "Presence of third chromosome 18 (trisomy 18)"}, {"q": "Total human chromosomes:", "opts": ["46", "44", "48", "23"], "ans": "46"}, {"q": "Dihybrid ratio:", "opts": ["9:3:3:1", "1:2:1", "3:1", "1:1:1:1"], "ans": "9:3:3:1"}, {"q": "How many Barr bodies in 48,XXXY?", "opts": ["Two", "One", "Three", "Zero"], "ans": "Two"}, {"q": "Father doesn't send disease to sons but ALL girls infected:", "opts": ["X-linked dominant", "X-linked recessive", "Autosomal dominant", "Y-linked"], "ans": "X-linked dominant"}, {"q": "Husband A blood type, wife B blood type — possible offspring blood types:", "opts": ["AB, O, A, B", "Only AB", "Only O", "A and B only"], "ans": "AB, O, A, B"}, {"q": "Blood group is determined by:", "opts": ["RBC", "WBC", "Platelets", "Plasma proteins"], "ans": "RBC"}, {"q": "Not a sign of albinism:", "opts": ["Chipmunk appearance", "White hair", "Pink eyes", "Nystagmus"], "ans": "Chipmunk appearance"}, {"q": "Cry du chat syndrome:", "opts": ["Absence of short arm of chromosome 5", "Trisomy 5", "Extra chromosome 5", "Inversion chromosome 5"], "ans": "Absence of short arm of chromosome 5"}, {"q": "Baldness pattern is:", "opts": ["Sex-influenced trait", "X-linked", "Autosomal recessive", "Mitochondrial"], "ans": "Sex-influenced trait"}, {"q": "Cystic fibrosis — faulty which ion:", "opts": ["Chloride", "Sodium", "Potassium", "Calcium"], "ans": "Chloride"}, {"q": "Hemophilia A deficiency of:", "opts": ["Factor VIII", "Factor IX", "Factor XI", "Factor V"], "ans": "Factor VIII"}, {"q": "Hemophilia B deficiency of:", "opts": ["Factor IX", "Factor VIII", "Factor XI", "Factor V"], "ans": "Factor IX"}, {"q": "Hemophilia C deficiency of:", "opts": ["Factor XI", "Factor VIII", "Factor IX", "Factor V"], "ans": "Factor XI"}, {"q": "Parahemophilia deficiency of:", "opts": ["Factor V", "Factor VIII", "Factor IX", "Factor XI"], "ans": "Factor V"}, {"q": "Two deletions in alpha-globin chain — type of thalassemia:", "opts": ["Alpha-thalassemia trait (minor)", "Silent carrier", "Hemoglobin H", "Bart's disease"], "ans": "Alpha-thalassemia trait (minor)"}, {"q": "Man with green color blindness has:", "opts": ["Deuteranopia", "Protanopia", "Tritanopia", "Achromatopsia"], "ans": "Deuteranopia"}, {"q": "Blue color blind man has:", "opts": ["Tritanomaly", "Deuteranopia", "Protanopia", "Achromatopsia"], "ans": "Tritanomaly"}, {"q": "Chiasma is:", "opts": ["Crossing over between pairs of homologous chromosomes", "Spindle formation", "Chromosome alignment", "Nuclear division"], "ans": "Crossing over between pairs of homologous chromosomes"}, {"q": "Sickle cell anemia is a ___ disease:", "opts": ["Multifactorial", "Autosomal dominant", "X-linked", "Mitochondrial"], "ans": "Multifactorial"}, {"q": "Missing two alpha-globin chain genes — thalassemia type:", "opts": ["Alpha thalassemia minor", "Silent carrier", "Hemoglobin H", "Bart's disease"], "ans": "Alpha thalassemia minor"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microbiology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#27ae60;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🦠 Microbiology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🦠</span>
+  <h1>Microbiology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Which about Nematodes is INCORRECT?", "opts": ["They are hermaphrodites", "They are round worms", "They have pseudocoelom", "They have separate sexes"], "ans": "They are hermaphrodites"}, {"q": "Gram negative bacteria has which structure Gram positive doesn't?", "opts": ["Outer membrane", "Peptidoglycan", "Ribosomes", "Cell membrane"], "ans": "Outer membrane"}, {"q": "Obligated intracellular bacteria causing atypical pneumonia:", "opts": ["Chlamydia pneumonia", "Mycoplasma", "Rickettsia", "Legionella"], "ans": "Chlamydia pneumonia"}, {"q": "Smallest free-living organisms lacking cell wall causing atypical pneumonia:", "opts": ["Mycoplasma pneumonia", "Chlamydia", "Rickettsia", "Legionella"], "ans": "Mycoplasma pneumonia"}, {"q": "Rocky Mountain spotted fever caused by:", "opts": ["Rickettsia rickettsii", "Borrelia burgdorferi", "Treponema pallidum", "Leptospira"], "ans": "Rickettsia rickettsii"}, {"q": "Bacteriostatic drugs:", "opts": ["Inhibit growth and depend on phagocytes to kill", "Kill bacteria directly", "Destroy cell wall", "Break DNA"], "ans": "Inhibit growth and depend on phagocytes to kill"}, {"q": "Normal flora in high acidity of vagina:", "opts": ["Lactobacillus acidophilus", "E. coli", "Streptococcus", "Staphylococcus"], "ans": "Lactobacillus acidophilus"}, {"q": "Regarding microbiota — which is INCORRECT?", "opts": ["Increases mucosal injury", "Provides colonization resistance", "Contributes to immunity", "Produces vitamins"], "ans": "Increases mucosal injury"}, {"q": "Naegleria enters by:", "opts": ["Inhalation", "Ingestion", "Skin penetration", "Arthropod bite"], "ans": "Inhalation"}, {"q": "Cyclopes are intermediate hosts of:", "opts": ["Dracunculus medinensis", "Schistosoma", "Taenia", "Plasmodium"], "ans": "Dracunculus medinensis"}, {"q": "Asexual reproduction in parasites happens in:", "opts": ["Intermediate host", "Definitive host", "Both hosts", "Neither host"], "ans": "Intermediate host"}, {"q": "Trematodes intermediate host is:", "opts": ["Snails", "Cyclopes", "Mosquitoes", "Fish"], "ans": "Snails"}, {"q": "Wrong about transposons:", "opts": ["Independent replication", "Can move between DNA segments", "Can cause mutations", "Carry antibiotic resistance genes"], "ans": "Independent replication"}, {"q": "Drug against ergosterol affects:", "opts": ["Fungi", "Bacteria", "Viruses", "Protozoa"], "ans": "Fungi"}, {"q": "Plasmid integrated with chromosomal DNA called:", "opts": ["Episome", "Prophage", "Plasmid", "Transposon"], "ans": "Episome"}, {"q": "Bacterium with glycocalyx that sticks to medical devices:", "opts": ["Glycocalyx", "Capsule", "Pilus", "Flagella"], "ans": "Glycocalyx"}, {"q": "Antibiotic resistance increases because antibiotics:", "opts": ["Act as agents of selection for resistant organisms", "Are unstable in vivo", "Are mainly bacteriostatic", "Are powerful mutagens"], "ans": "Act as agents of selection for resistant organisms"}, {"q": "Parasites in active sexual and mature state — this form:", "opts": ["Trophozoite stage", "Cyst stage", "Oocyst stage", "Sporozoite stage"], "ans": "Trophozoite stage"}, {"q": "Schistosoma with terminal spine:", "opts": ["Schistosoma haematobium", "Schistosoma japonicum", "Schistosoma mansoni", "Paragonimus westermani"], "ans": "Schistosoma haematobium"}, {"q": "Specific characteristic of trematodes parasitizing humans:", "opts": ["First intermediate host are snails", "They are hermaphrodites", "They are unsegmented", "They have no intermediate host"], "ans": "First intermediate host are snails"}, {"q": "About endotoxins — which is true?", "opts": ["They activate interleukin-1", "They are highly toxic per microgram", "They are secreted proteins", "They are heat labile"], "ans": "They activate interleukin-1"}, {"q": "About DNA viruses — which is true?", "opts": ["They use host cell's machinery to replicate", "They have RNA genome", "They replicate in cytoplasm only", "They don't have capsid"], "ans": "They use host cell's machinery to replicate"}, {"q": "Viral capsule serves to:", "opts": ["Serve as antigens for neutralizing antibodies", "Protect DNA only", "Enable cell lysis", "Block immune response"], "ans": "Serve as antigens for neutralizing antibodies"}, {"q": "FALSE about endoparasites:", "opts": ["Adult fleas are endoparasites", "Protozoa can be endoparasites", "Helminths can be endoparasites", "They live inside host body"], "ans": "Adult fleas are endoparasites"}, {"q": "Staphylococcus normally in respiratory tract causing disease elsewhere:", "opts": ["Opportunistic", "Pathogenic", "Virulent", "Commensal"], "ans": "Opportunistic"}, {"q": "Disease NOT found in mycoplasma infection:", "opts": ["Tonsillitis", "Atypical pneumonia", "Urethritis", "Encephalitis"], "ans": "Tonsillitis"}, {"q": "Intermediate host role:", "opts": ["Where immature and asexual stage of parasite lives", "Where sexual reproduction occurs", "Where adults live", "Where diagnosis is made"], "ans": "Where immature and asexual stage of parasite lives"}, {"q": "Superficial mycoses occur in:", "opts": ["Cornified layer of skin", "Deep tissue", "Bloodstream", "Internal organs"], "ans": "Cornified layer of skin"}, {"q": "Mycotoxins:", "opts": ["Weaken immune system without producing symptoms", "Are highly toxic per microgram", "Are volatile", "Kill bacteria"], "ans": "Weaken immune system without producing symptoms"}, {"q": "Which Plasmodium causes fatal disease?", "opts": ["Plasmodium falciparum", "Plasmodium vivax", "Plasmodium malariae", "Plasmodium ovale"], "ans": "Plasmodium falciparum"}, {"q": "What increases fungi pathogenicity?", "opts": ["Ability to adhere to host cells by cell wall glycoproteins", "Ergosterol production", "Spore formation", "Hyphae growth"], "ans": "Ability to adhere to host cells by cell wall glycoproteins"}, {"q": "MYCOTOXINS are:", "opts": ["Secondary metabolites produced by food-borne filamentous fungi", "Primary metabolites", "Viral toxins", "Bacterial toxins"], "ans": "Secondary metabolites produced by food-borne filamentous fungi"}, {"q": "Normal oral flora causing dental plaque:", "opts": ["Streptococcus mutans", "Lactobacillus", "Staphylococcus", "E. coli"], "ans": "Streptococcus mutans"}, {"q": "All diseases transmitted by flies EXCEPT:", "opts": ["Dysentery", "Sleeping sickness", "Leishmaniasis", "Onchocerciasis"], "ans": "Dysentery"}, {"q": "Fungi contain ___ in cell membrane while humans contain cholesterol:", "opts": ["Ergosterol", "Peptidoglycan", "Lipopolysaccharide", "Murein"], "ans": "Ergosterol"}, {"q": "Bacteria that grow better at low oxygen:", "opts": ["Microaerophilic", "Aerobic", "Anaerobic", "Facultative anaerobic"], "ans": "Microaerophilic"}, {"q": "Balance rate of death and growth phase:", "opts": ["Stationary phase", "Log phase", "Lag phase", "Decline phase"], "ans": "Stationary phase"}, {"q": "Lysozyme degrades:", "opts": ["Peptidoglycan", "Ergosterol", "LPS", "Capsule"], "ans": "Peptidoglycan"}, {"q": "All true about cestodes EXCEPT:", "opts": ["They are unsegmented", "They are tapeworms", "They lack digestive system", "They have proglottids"], "ans": "They are unsegmented"}, {"q": "Bacillus anthracis has ___ in cell wall:", "opts": ["D-glutamic acid", "Peptidoglycan", "LPS", "Ergosterol"], "ans": "D-glutamic acid"}, {"q": "COVID-19 composition destroyed by soap and alcohol:", "opts": ["Envelope", "Spike protein", "Capsid", "RNA"], "ans": "Envelope"}, {"q": "Structure present in ALL viruses:", "opts": ["Capsid", "Envelope", "Spike", "LPS"], "ans": "Capsid"}, {"q": "Major cause of blindness (river blindness):", "opts": ["Onchocerca volvulus", "Wuchereria bancrofti", "Toxocara canis", "Loa loa"], "ans": "Onchocerca volvulus"}, {"q": "Acid-fast stain called acid-fast because:", "opts": ["Once stained, cannot be removed by acid", "Contains acid", "Requires acid for staining", "Produces acid"], "ans": "Once stained, cannot be removed by acid"}, {"q": "Gram-positive bacteria stain positive because:", "opts": ["Cell wall retains crystal violet stain", "Have outer membrane", "Have LPS", "Lack peptidoglycan"], "ans": "Cell wall retains crystal violet stain"}, {"q": "Mycobacterium tuberculosis is acid-fast because:", "opts": ["Too much lipid in cell wall so dye can't penetrate", "Lacks peptidoglycan", "Has outer membrane", "Is Gram-negative"], "ans": "Too much lipid in cell wall so dye can't penetrate"}, {"q": "Scabies caused by:", "opts": ["Human itch mite", "Tick", "Flea", "Louse"], "ans": "Human itch mite"}, {"q": "Myiasis is:", "opts": ["Human tissue infestation by botfly larvae", "Flea infestation", "Lice infestation", "Tick bite"], "ans": "Human tissue infestation by botfly larvae"}, {"q": "Diagnosis of Schistosoma spp. is by:", "opts": ["Detection of eggs in feces", "Blood culture", "Skin test", "PCR"], "ans": "Detection of eggs in feces"}, {"q": "Bacteria growth by:", "opts": ["Binary fission", "Budding", "Spore formation", "Conjugation"], "ans": "Binary fission"}, {"q": "Fluoroquinolone resistance by mutation in:", "opts": ["DNA gyrase", "Cell wall", "Ribosome", "Cell membrane"], "ans": "DNA gyrase"}, {"q": "Transmitted through arthropod vectors:", "opts": ["Trypanosoma", "Ascaris", "Tapeworm", "Candida"], "ans": "Trypanosoma"}, {"q": "Structure helping bacteria adhere to host cells:", "opts": ["Pilus", "Capsule", "Flagella", "Endospore"], "ans": "Pilus"}, {"q": "Lipopolysaccharide responsible for fever and shock in:", "opts": ["Gram-negative bacteria infection", "Gram-positive bacteria infection", "Fungal infection", "Viral infection"], "ans": "Gram-negative bacteria infection"}, {"q": "Prokaryotic genome defined by having:", "opts": ["Plasmid", "Histones", "Linear DNA", "Mitochondria"], "ans": "Plasmid"}, {"q": "All protozoa in blood and tissue EXCEPT:", "opts": ["Cryptosporidium", "Plasmodium", "Trypanosoma", "Leishmania"], "ans": "Cryptosporidium"}, {"q": "Incorrect about chlamydia:", "opts": ["Transport by arthropods", "Obligate intracellular", "Causes trachoma", "Can cause pneumonia"], "ans": "Transport by arthropods"}, {"q": "IgG avidity test used to distinguish:", "opts": ["Old vs new infection", "Primary vs secondary response", "IgG vs IgM", "Active vs passive immunity"], "ans": "Old vs new infection"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cell Biology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#e74c3c;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🔬 Cell Biology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🔬</span>
+  <h1>Cell Biology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Which CDK partner is in the G1 phase?", "opts": ["CDK4, CDK6", "CDK2", "CDK1", "CDK7"], "ans": "CDK4, CDK6"}, {"q": "Synapse is a process where two ___ come closer together:", "opts": ["Two homologous chromosomes", "Two sister chromatids", "Any chromosomes", "Non-homologous chromosomes"], "ans": "Two homologous chromosomes"}, {"q": "Deficiency of ___ causes goiter:", "opts": ["Iodine", "Iron", "Calcium", "Vitamin D"], "ans": "Iodine"}, {"q": "Flagella is made of:", "opts": ["9 pairs of microtubules and one central pair (9+2)", "Only 9 pairs", "Actin filaments", "Intermediate filaments"], "ans": "9 pairs of microtubules and one central pair (9+2)"}, {"q": "Chromatin function:", "opts": ["Reinforce DNA to allow mitosis, control gene expression and DNA replication", "Energy storage", "Protein synthesis", "Lipid synthesis"], "ans": "Reinforce DNA to allow mitosis, control gene expression and DNA replication"}, {"q": "Main function of carbohydrates on cell membrane:", "opts": ["Cell recognition and adhesion, blood type", "Energy storage", "Structural support", "Ion transport"], "ans": "Cell recognition and adhesion, blood type"}, {"q": "Iron deficiency causes:", "opts": ["Anaemia", "Goiter", "Rickets", "Scurvy"], "ans": "Anaemia"}, {"q": "All true about SER EXCEPT:", "opts": ["Segregate proteins synthesized by ribosomes", "Lipid synthesis", "Detoxification", "Calcium storage"], "ans": "Segregate proteins synthesized by ribosomes"}, {"q": "Sister chromatids separate at which phase?", "opts": ["Anaphase of Mitosis", "Prophase of Meiosis I", "Metaphase II", "Telophase I"], "ans": "Anaphase of Mitosis"}, {"q": "G0 phase — cells that stay here permanently:", "opts": ["Muscle and nerve cells", "Epithelial cells", "Blood cells", "Liver cells"], "ans": "Muscle and nerve cells"}, {"q": "Exchange of genetic material between homologous chromosomes:", "opts": ["Crossing over", "Mutation", "Translocation", "Non-disjunction"], "ans": "Crossing over"}, {"q": "SGLT-1 is an example of:", "opts": ["Secondary (Symporter) active transport", "Primary active transport", "Facilitated diffusion", "Passive transport"], "ans": "Secondary (Symporter) active transport"}, {"q": "Which is responsible for intracellular digestion and detoxification in liver cells?", "opts": ["Smooth endoplasmic reticulum and Peroxisome", "Rough ER", "Mitochondria", "Golgi apparatus"], "ans": "Smooth endoplasmic reticulum and Peroxisome"}, {"q": "What determines blood type?", "opts": ["Carbohydrates on RBC", "Proteins", "Lipids", "DNA sequence"], "ans": "Carbohydrates on RBC"}, {"q": "Responsible for intracellular digestion and autophagy:", "opts": ["Lysosomes", "Peroxisomes", "Mitochondria", "Endosomes"], "ans": "Lysosomes"}, {"q": "Correct pairs — Mitochondria:", "opts": ["ATP production and Ca2+ storage", "Only ATP production", "Only calcium storage", "Neither"], "ans": "ATP production and Ca2+ storage"}, {"q": "Most critical checkpoint in cell cycle:", "opts": ["G1/S", "G2/M", "M checkpoint", "G1 restriction point"], "ans": "G1/S"}, {"q": "Second meiotic division occurs to:", "opts": ["Produce four gametes", "Reduce chromosome number", "Double genetic material", "Produce two cells"], "ans": "Produce four gametes"}, {"q": "Helps in sperm penetration into egg:", "opts": ["Lysosome (acrosome)", "Mitochondria", "Nucleus", "Centriole"], "ans": "Lysosome (acrosome)"}, {"q": "Mitosis is important for:", "opts": ["Replace worn-out cells and healing of wounds", "Gamete production", "Genetic diversity", "Reducing chromosome number"], "ans": "Replace worn-out cells and healing of wounds"}, {"q": "Tension-bearing elements of cytoskeleton:", "opts": ["Microfilaments and intermediate filaments", "Microtubules", "All filaments", "Centrioles"], "ans": "Microfilaments and intermediate filaments"}, {"q": "Cell in meiosis 1 metaphase 1 recognized by:", "opts": ["Homologous pairs arranged as double row along metaphase plate", "Single chromosomes at plate", "Sister chromatids separating", "Nuclear envelope reforming"], "ans": "Homologous pairs arranged as double row along metaphase plate"}, {"q": "Source of genetic diversity in meiosis:", "opts": ["Crossing over", "Replication errors", "Mutations", "Non-disjunction"], "ans": "Crossing over"}, {"q": "CDK partner controlling M stage:", "opts": ["CDK1", "CDK2", "CDK4", "CDK6"], "ans": "CDK1"}, {"q": "Integral membrane proteins are:", "opts": ["Usually transmembrane proteins", "Attached to outer surface", "Water soluble", "Peripheral proteins"], "ans": "Usually transmembrane proteins"}, {"q": "Function of nucleolus:", "opts": ["Ribosomal synthesis", "DNA replication", "Protein secretion", "Lipid synthesis"], "ans": "Ribosomal synthesis"}, {"q": "G0 state in eukaryotes means:", "opts": ["Exit of cells from cell cycle", "Growth phase 0", "Synthesis phase", "Mitotic phase"], "ans": "Exit of cells from cell cycle"}, {"q": "Cyclin responsible for G1/S stage:", "opts": ["Cyclin E", "Cyclin B", "Cyclin A", "Cyclin D"], "ans": "Cyclin E"}, {"q": "Plasma membrane stays fluid in cold by:", "opts": ["Increasing unsaturated phospholipids", "Decreasing cholesterol", "Increasing saturated lipids", "Adding more proteins"], "ans": "Increasing unsaturated phospholipids"}, {"q": "Incorrect about nuclear lamina:", "opts": ["It has bounded with ribosomes", "Made of lamin proteins", "Supports nuclear envelope", "Breaks down during mitosis"], "ans": "It has bounded with ribosomes"}, {"q": "Correct match — S phase of cell cycle:", "opts": ["S — duplication of DNA", "S — cell growth", "S — mitosis", "S — cell division"], "ans": "S — duplication of DNA"}, {"q": "Glycolipids and glycoproteins function:", "opts": ["Participate in cell recognition and cell-signaling", "Energy storage", "Structural support", "Ion channels"], "ans": "Participate in cell recognition and cell-signaling"}, {"q": "___ is bound to wrapped DNA around histone octamer core:", "opts": ["H1 linker histone", "H2A", "H2B", "H3"], "ans": "H1 linker histone"}, {"q": "Human somatic cells have ___ chromosomes:", "opts": ["23 pairs", "23 individual", "46 pairs", "24 pairs"], "ans": "23 pairs"}, {"q": "Mutation in ___ causes Hutchinson-Gilford progeria:", "opts": ["Lamin A", "Lamin B", "Lamin C", "Fibronectin"], "ans": "Lamin A"}, {"q": "Not found in prokaryotic cells:", "opts": ["Mitochondria", "Ribosome", "DNA", "Cell membrane"], "ans": "Mitochondria"}, {"q": "Essential in prokaryotic cells:", "opts": ["Ribosome", "Mitochondria", "Nucleus", "Golgi apparatus"], "ans": "Ribosome"}, {"q": "Active motion of protoplasm:", "opts": ["Cyclosis", "Pinocytosis", "Phagocytosis", "Endocytosis"], "ans": "Cyclosis"}, {"q": "NOT function of smooth ER:", "opts": ["Protein synthesis", "Lipid synthesis", "Detoxification", "Calcium storage"], "ans": "Protein synthesis"}, {"q": "Heterochromatin is:", "opts": ["Tightly condensed and inactive transcription", "Loosely arranged active DNA", "Being replicated", "Centromeric only"], "ans": "Tightly condensed and inactive transcription"}, {"q": "Homologous recombination occurs in:", "opts": ["Prophase I, Meiosis I", "Anaphase I", "Metaphase II", "Telophase I"], "ans": "Prophase I, Meiosis I"}, {"q": "80S ribosome of eukaryote:", "opts": ["Large subunit 60S, small subunit 40S", "Large 50S, small 30S", "Large 40S, small 60S", "Equal subunits"], "ans": "Large subunit 60S, small subunit 40S"}, {"q": "Which cyclin is activated in S-Cdk Complex?", "opts": ["Cyclin A", "Cyclin B", "Cyclin D", "Cyclin E"], "ans": "Cyclin A"}, {"q": "Organ contributing to formation and decomission of H2O2:", "opts": ["Peroxisome", "Mitochondria", "Lysosome", "SER"], "ans": "Peroxisome"}, {"q": "Stage of meiosis where centromere separates:", "opts": ["Anaphase I", "Anaphase II", "Metaphase I", "Telophase I"], "ans": "Anaphase I"}, {"q": "Animal cell lacking oligosaccharides — impaired in which function?", "opts": ["Cell-cell recognition", "Energy production", "Ion transport", "DNA replication"], "ans": "Cell-cell recognition"}, {"q": "Nucleosome made up of:", "opts": ["DNA, histone core protein, linker H1", "DNA only", "Histones only", "RNA and proteins"], "ans": "DNA, histone core protein, linker H1"}, {"q": "Bacterial cell wall unique structure:", "opts": ["Peptidoglycan", "Ergosterol", "Cholesterol", "Cellulose"], "ans": "Peptidoglycan"}, {"q": "NOT function of smooth ER (detailed):", "opts": ["Synthesis of proteins", "Synthesis of lipids", "Dephosphorylation of glucose-6-phosphate", "Storage and release of calcium"], "ans": "Synthesis of proteins"}, {"q": "Glucose absorbed in intestinal epithelium by:", "opts": ["Na+/glucose symporters", "GLUT2", "Facilitated diffusion", "Active transport alone"], "ans": "Na+/glucose symporters"}, {"q": "Direct effect of mutation causing absence of carbohydrates in membrane proteins:", "opts": ["Cell-cell communication disrupted", "Ion channels blocked", "Protein synthesis stopped", "Lipid transport altered"], "ans": "Cell-cell communication disrupted"}, {"q": "Cells in G0 phase that do NOT divide:", "opts": ["Mature nerve cell and muscle cell", "Epithelial cells", "Bone marrow cells", "Liver cells"], "ans": "Mature nerve cell and muscle cell"}, {"q": "Ability of protoplasm to remove toxic substances:", "opts": ["Antagonism", "Phagocytosis", "Pinocytosis", "Exocytosis"], "ans": "Antagonism"}, {"q": "Outcome of Meiosis I and Meiosis II:", "opts": ["2 diploid cells then 4 haploid cells", "4 diploid cells", "2 haploid cells", "8 cells"], "ans": "2 diploid cells then 4 haploid cells"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#1abc9c;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🫁 Histology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🫁</span>
+  <h1>Histology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Tiny canal connecting central canals to lacunae in Haversian system:", "opts": ["Canaliculi", "Volkmann's canal", "Haversian canal", "Lacunae"], "ans": "Canaliculi"}, {"q": "Tissue found in alveoli of lungs:", "opts": ["Simple squamous epithelium", "Stratified squamous", "Cuboidal", "Columnar"], "ans": "Simple squamous epithelium"}, {"q": "Tissue covering cartilage:", "opts": ["Perichondrium", "Periosteum", "Endosteum", "Perimysium"], "ans": "Perichondrium"}, {"q": "Neurotransmitters stored in:", "opts": ["Synaptic vesicle", "Axon terminals", "Dendrites", "Cell body"], "ans": "Synaptic vesicle"}, {"q": "Tendon is ___ connective tissue:", "opts": ["Dense regular", "Dense irregular", "Loose", "Reticular"], "ans": "Dense regular"}, {"q": "Type of neuron in sensory ganglia:", "opts": ["Pseudounipolar", "Multipolar", "Bipolar", "Unipolar"], "ans": "Pseudounipolar"}, {"q": "Alveoli epithelial tissue:", "opts": ["Simple squamous", "Stratified squamous", "Cuboidal", "Columnar"], "ans": "Simple squamous"}, {"q": "Epithelial tissue of pharynx:", "opts": ["Stratified squamous", "Simple squamous", "Pseudostratified", "Transitional"], "ans": "Stratified squamous"}, {"q": "Ability of muscle cells to recoil to original position:", "opts": ["Elasticity", "Contractility", "Excitability", "Extensibility"], "ans": "Elasticity"}, {"q": "Chondrocytes get nutrients by:", "opts": ["Diffusion through extracellular matrix", "Blood vessels", "Lymphatics", "Direct contact"], "ans": "Diffusion through extracellular matrix"}, {"q": "Dendrites in neurons:", "opts": ["Increase surface area for receiving signals", "Carry impulses away from cell body", "Produce myelin", "Form synapses on axons"], "ans": "Increase surface area for receiving signals"}, {"q": "Canal connecting center of Haversian system to lacuna:", "opts": ["Canaliculi", "Volkmann's canal", "Haversian canal", "Perforating canal"], "ans": "Canaliculi"}, {"q": "Tissue in vagina:", "opts": ["Non-keratinized stratified epithelium", "Simple squamous", "Transitional", "Cuboidal"], "ans": "Non-keratinized stratified epithelium"}, {"q": "Junction sealing outermost layer of cell leaflet:", "opts": ["Tight junction", "Gap junction", "Desmosome", "Hemidesmosome"], "ans": "Tight junction"}, {"q": "Haversian system (osteons) develop around:", "opts": ["Blood vessels", "Nerves", "Lymphatics", "Bone marrow"], "ans": "Blood vessels"}, {"q": "All true about dense regular connective tissue EXCEPT:", "opts": ["Withstand stress when applied in DIFFERENT directions", "Withstand tensile stress", "Composed mainly of collagen", "Found in tendons and ligaments"], "ans": "Withstand stress when applied in DIFFERENT directions"}, {"q": "Most common type of circulating WBC:", "opts": ["Neutrophils", "Lymphocytes", "Monocytes", "Eosinophils"], "ans": "Neutrophils"}, {"q": "Wrong about elastic cartilage:", "opts": ["Contains only Type 2 collagen", "Contains elastic fibers", "Found in ear", "Less rigid than hyaline"], "ans": "Contains only Type 2 collagen"}, {"q": "Nissl bodies responsible for:", "opts": ["Protein synthesis", "Energy production", "Myelination", "Synaptic transmission"], "ans": "Protein synthesis"}, {"q": "NOT specialized for secretion:", "opts": ["Ion transporting cells", "Goblet cells", "Serous cells", "Mucous cells"], "ans": "Ion transporting cells"}, {"q": "Blood-brain barrier in CNS:", "opts": ["Astrocytes", "Microglia", "Oligodendrocytes", "Ependymal cells"], "ans": "Astrocytes"}, {"q": "Characteristic of osteoblast:", "opts": ["Located at surface of bone", "Found in lacunae", "Located in medullary canal", "Found in periosteum only"], "ans": "Located at surface of bone"}, {"q": "Thin connective tissue surrounding muscle fiber:", "opts": ["Endomysium", "Perimysium", "Epimysium", "Fascia"], "ans": "Endomysium"}, {"q": "Epithelial cell lining urinary bladder:", "opts": ["Transitional Epithelia", "Simple squamous", "Stratified squamous", "Cuboidal"], "ans": "Transitional Epithelia"}, {"q": "FALSE about gap junction:", "opts": ["Widely dispersed in cardiac and skeletal muscle", "Allows cell communication", "Composed of connexins", "Found in cardiac muscle"], "ans": "Widely dispersed in cardiac and skeletal muscle"}, {"q": "Contractile portion of muscle:", "opts": ["Myofibrils", "Sarcomere", "Actin", "Myosin"], "ans": "Myofibrils"}, {"q": "When collagen fibers removed from areolar tissue it becomes:", "opts": ["Loose and elastic", "Dense irregular", "Reticular", "Adipose"], "ans": "Loose and elastic"}, {"q": "Wrong about cilia:", "opts": ["Found in epididymis", "Line respiratory tract", "Help move mucus", "Composed of microtubules"], "ans": "Found in epididymis"}, {"q": "Haversian systems (osteons) are:", "opts": ["Formed around blood vessels", "Formed around nerves", "Avascular", "Found in spongy bone only"], "ans": "Formed around blood vessels"}, {"q": "Main cells in connective tissue proper:", "opts": ["Fibroblast", "Macrophages", "Mast cells", "Plasma cells"], "ans": "Fibroblast"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Biology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#f39c12;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">🧪 Molecular Biology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">🧪</span>
+  <h1>Molecular Biology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "Which is INCORRECT about base pairing?", "opts": ["Adenine pairs with Guanine", "Adenine pairs with Thymine", "Guanine pairs with Cytosine", "Complementary base pairing exists"], "ans": "Adenine pairs with Guanine"}, {"q": "Which is correct about genetic code?", "opts": ["It has stop and start codons", "It is non-redundant", "It is species-specific", "Each amino acid has only one codon"], "ans": "It has stop and start codons"}, {"q": "Epigenetic mechanism involving modification to DNA:", "opts": ["Cytosine methylation", "Histone synthesis", "RNA splicing", "DNA replication"], "ans": "Cytosine methylation"}, {"q": "Which enzyme breaks hydrogen bonds of DNA during replication?", "opts": ["Helicase", "DNA polymerase", "Ligase", "Primase"], "ans": "Helicase"}, {"q": "Nucleotide of DNA is made from:", "opts": ["A, T, G or C, phosphate and deoxyribose sugar", "Ribose sugar only", "Phosphate only", "Only nitrogen bases"], "ans": "A, T, G or C, phosphate and deoxyribose sugar"}, {"q": "Which is correct about base pairing of DNA?", "opts": ["Three hydrogen bonds between C and G, two between A and T", "Two bonds between C and G", "Three bonds between A and T", "Equal bonds for all"], "ans": "Three hydrogen bonds between C and G, two between A and T"}, {"q": "DNA denaturation caused by:", "opts": ["Relatively weak chemical reagents and careful heating", "Strong acids only", "Enzymatic digestion", "UV radiation only"], "ans": "Relatively weak chemical reagents and careful heating"}, {"q": "Hershey and Chase experiment proved:", "opts": ["DNA was the exclusive carrier of genetic information", "Proteins carry genetic info", "RNA is the genetic material", "Both DNA and protein carry genes"], "ans": "DNA was the exclusive carrier of genetic information"}, {"q": "Main function of mRNA:", "opts": ["Serve as intermediary between DNA and protein synthesis", "Structural support for ribosomes", "Transport amino acids", "Catalyze reactions"], "ans": "Serve as intermediary between DNA and protein synthesis"}, {"q": "Okazaki fragments are formed in:", "opts": ["Lagging strand, discontinuous synthesis", "Leading strand", "Both strands", "Neither strand"], "ans": "Lagging strand, discontinuous synthesis"}, {"q": "Site-specific recombination occurs between sequences within:", "opts": ["Limited stretch of similarity", "Identical sequences", "Repeated sequences", "Random sequences"], "ans": "Limited stretch of similarity"}, {"q": "Which is NOT a structure of DNA?", "opts": ["Polypeptide bond", "Phosphodiester bond", "Hydrogen bond", "Sugar-phosphate backbone"], "ans": "Polypeptide bond"}, {"q": "Open reading frame (ORF) contains sequence for forming:", "opts": ["Only a single specific polypeptide", "Multiple proteins", "tRNA", "rRNA"], "ans": "Only a single specific polypeptide"}, {"q": "Which RNA has catalytic ability?", "opts": ["rRNA", "mRNA", "tRNA", "hnRNA"], "ans": "rRNA"}, {"q": "tRNA is:", "opts": ["Short (70-90 nucleotides), stable RNA with extensive intramolecular base pairing", "Long RNA", "Double-stranded", "Part of ribosome"], "ans": "Short (70-90 nucleotides), stable RNA with extensive intramolecular base pairing"}, {"q": "Ligase function:", "opts": ["Join fragments of DNA", "Break DNA", "Replicate DNA", "Transcribe DNA"], "ans": "Join fragments of DNA"}, {"q": "Primary function of mRNA:", "opts": ["Temporary template directing protein synthesis", "Transport nucleotides", "Assist DNA replication", "Structural support"], "ans": "Temporary template directing protein synthesis"}, {"q": "Main function of telomerase:", "opts": ["Protect and maintain genomic stability", "Inhibit DNA synthesis", "Repair DNA damage", "Facilitate RNA transcription"], "ans": "Protect and maintain genomic stability"}, {"q": "Some errors during replication corrected shortly after — mechanism called:", "opts": ["Mismatch repair", "Base excision repair", "Nucleotide excision repair", "Proofreading"], "ans": "Mismatch repair"}, {"q": "DNA sequence at ends of all human chromosomes:", "opts": ["Telomeres", "Centromeres", "Promoters", "Origins of replication"], "ans": "Telomeres"}, {"q": "Promoter methylation causes gene expression to be:", "opts": ["Turned off", "Turned on", "Enhanced", "Not affected"], "ans": "Turned off"}, {"q": "Promoters are:", "opts": ["Sequences of nucleotides upstream to DNA", "Coding sequences", "Introns", "Stop codons"], "ans": "Sequences of nucleotides upstream to DNA"}, {"q": "Sequence of DNA where replication initiates:", "opts": ["Origin of replication", "Promoter", "Telomere", "Centromere"], "ans": "Origin of replication"}, {"q": "Eukaryotic gene structure composed of:", "opts": ["Exon, start signals, stop signals, regulatory control elements", "Only exons", "Only introns", "Exons and introns only"], "ans": "Exon, start signals, stop signals, regulatory control elements"}, {"q": "Homologous recombination occurs in:", "opts": ["Meiosis", "Mitosis", "Both", "G1 phase only"], "ans": "Meiosis"}, {"q": "miRNA and siRNA have:", "opts": ["Regulatory function", "Catalytic function", "Structural function", "Transport function"], "ans": "Regulatory function"}, {"q": "Mutation in CCR5 gene can be protective against:", "opts": ["AIDS", "Cancer", "Malaria", "Tuberculosis"], "ans": "AIDS"}, {"q": "DNA polymerases function:", "opts": ["Synthesize new DNA strands", "Break DNA", "Join Okazaki fragments", "Unwind DNA"], "ans": "Synthesize new DNA strands"}, {"q": "Nucleosides lack:", "opts": ["Phosphate", "Sugar", "Nitrogen base", "All three"], "ans": "Phosphate"}, {"q": "Methylation of a gene causes:", "opts": ["Turn gene off", "Turn gene on", "No effect", "Mutation"], "ans": "Turn gene off"}, {"q": "Introns are:", "opts": ["Removed before translation", "Translated into protein", "Retained in final mRNA", "Essential for protein structure"], "ans": "Removed before translation"}, {"q": "What genetic material of COVID-19 enabled transmission between animals/humans?", "opts": ["Spike protein", "Plasmid", "DNA", "Envelope"], "ans": "Spike protein"}, {"q": "Complement of 5'TTCAGGCGA'3 DNA template:", "opts": ["5'TCGCCTGAA'3", "5'AAGUCCGCU'3", "3'AAGUCCGCU'5", "5'TTCAGGCGA'3"], "ans": "5'TCGCCTGAA'3"}, {"q": "Redundancy in genetic code means:", "opts": ["Different codons code for same amino acid", "One codon codes for multiple amino acids", "Genetic code varies by species", "Stop codons have amino acids"], "ans": "Different codons code for same amino acid"}, {"q": "What happens to introns when final mRNA produced?", "opts": ["Introns removed, exons become part of mRNA", "Introns retained, exons removed", "Both retained", "Both removed"], "ans": "Introns removed, exons become part of mRNA"}, {"q": "Gel electrophoresis does what to DNA?", "opts": ["Separates DNA fragments by size", "Amplifies DNA", "Sequences DNA", "Joins DNA fragments"], "ans": "Separates DNA fragments by size"}, {"q": "Prokaryotic genomes characterized by:", "opts": ["They have plasmids", "Mitochondrial DNA", "Linear DNA", "Histones"], "ans": "They have plasmids"}, {"q": "Basic organizational unit for DNA in chromosomes:", "opts": ["Nucleosome", "Chromatin", "Chromosome", "Histone"], "ans": "Nucleosome"}, {"q": "Function of telomeres in DNA:", "opts": ["Maintain stability and prevent fusion of chromosomes", "Initiate replication", "Encode proteins", "Regulate gene expression"], "ans": "Maintain stability and prevent fusion of chromosomes"}, {"q": "Prokaryotic mechanism using enhancers and activators:", "opts": ["Operon", "Promoter", "Transcription factor", "Enhancer alone"], "ans": "Operon"}, {"q": "NOT a trait for prokaryotes:", "opts": ["They have histones", "Genes in cytoplasm without nucleus", "One circular DNA", "Have plasmids"], "ans": "They have histones"}, {"q": "Restriction enzyme cuts DNA at:", "opts": ["Specific site", "Random sites", "Only coding regions", "Only introns"], "ans": "Specific site"}, {"q": "Modification to DNA — epigenetic:", "opts": ["Cytosine methylation", "Adenine methylation", "Histone cleavage", "DNA deamination"], "ans": "Cytosine methylation"}, {"q": "What holds unwound DNA?", "opts": ["Single-stranded DNA binding protein", "Helicase", "Primase", "Topoisomerase"], "ans": "Single-stranded DNA binding protein"}, {"q": "Telomeres seal:", "opts": ["End of chromosome", "Centromere", "Origin of replication", "Promoter region"], "ans": "End of chromosome"}, {"q": "Phosphodiester bonds connect nucleotides from:", "opts": ["3' end to adjacent 5' end", "5' to 5'", "3' to 3'", "Randomly"], "ans": "3' end to adjacent 5' end"}, {"q": "In transcription, recognition binding site for RNA polymerase:", "opts": ["Promoter", "Enhancer", "Silencer", "Terminator"], "ans": "Promoter"}, {"q": "What determines DNA fingerprint?", "opts": ["DNA size and fragments", "Base sequence alone", "Protein binding", "Methylation pattern"], "ans": "DNA size and fragments"}, {"q": "pBR322 has resistance for:", "opts": ["Tetracycline and Ampicillin", "Penicillin only", "All antibiotics", "No resistance"], "ans": "Tetracycline and Ampicillin"}, {"q": "Multiple cloning sites are clustered into:", "opts": ["Multiple cloning site (MCS)", "Promoter region", "Plasmid origin", "Antibiotic resistance gene"], "ans": "Multiple cloning site (MCS)"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embryology Quiz — HDSF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e1a;--card:#111827;--border:#1e2d40;--accent:#e67e22;--text:#e8e4d9;--muted:#7a8499;--correct:#2ecc71;--wrong:#e74c3c;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(212,168,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(10,14,26,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  .nav-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);}
+  .quiz-header{text-align:center;padding:50px 20px 30px;position:relative;z-index:1;}
+  .quiz-header .emoji{font-size:3rem;margin-bottom:12px;display:block;}
+  .quiz-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--accent);margin-bottom:8px;}
+  .quiz-header p{color:var(--muted);font-size:.9rem;}
+  .progress-wrap{max-width:700px;margin:0 auto 30px;padding:0 24px;position:relative;z-index:1;}
+  .progress-bar-bg{height:4px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);}
+  .score-badge{text-align:center;margin-bottom:16px;font-size:.88rem;color:var(--muted);position:relative;z-index:1;}
+  .score-badge span{color:var(--accent);font-weight:500;}
+  .q-wrap{max-width:700px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1;}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px 30px;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-num{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:500;}
+  .q-text{font-size:1.05rem;line-height:1.65;margin-bottom:26px;font-weight:400;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{background:rgba(255,255,255,.03);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:.93rem;line-height:1.5;transition:all .18s ease;text-align:left;color:var(--text);}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:rgba(212,168,83,.06);}
+  .opt.correct{border-color:var(--correct);background:rgba(46,204,113,.1);color:#a8f5c8;}
+  .opt.wrong{border-color:var(--wrong);background:rgba(231,76,60,.1);color:#f5a8a8;}
+  .opt.reveal{border-color:var(--correct);background:rgba(46,204,113,.06);color:#a8f5c8;}
+  .opt:disabled{cursor:default;}
+  .feedback{margin-top:18px;padding:14px 18px;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+  .feedback.show{display:block;animation:fadeIn .3s ease;}
+  .feedback.ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#a8f5c8;}
+  .feedback.bad{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#f5a8a8;}
+  .next-btn{display:none;margin-top:22px;width:100%;background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+  .next-btn:hover{opacity:.85;}
+  .next-btn.show{display:block;animation:fadeIn .3s ease;}
+  .result{display:none;text-align:center;max-width:700px;margin:40px auto 80px;padding:0 24px;position:relative;z-index:1;}
+  .result.show{display:block;animation:fadeIn .5s ease;}
+  .result-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px 36px;}
+  .result-emoji{font-size:4rem;margin-bottom:16px;}
+  .result-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);margin-bottom:12px;}
+  .result-score{font-size:3.5rem;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .result-sub{color:var(--muted);font-size:.9rem;margin-bottom:30px;}
+  .result-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-retry,.btn-home{padding:12px 28px;border-radius:10px;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s;}
+  .btn-retry{background:var(--accent);color:#0a0e1a;border:none;}
+  .btn-home{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+  .btn-retry:hover,.btn-home:hover{opacity:.8;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Subjects</a>
+  <span class="nav-title">👶 Embryology</span>
+  <span style="width:80px"></span>
+</nav>
+<div class="quiz-header">
+  <span class="emoji">👶</span>
+  <h1>Embryology</h1>
+  <p>HDSF &amp; Biology — Past Paper Questions</p>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar"></div></div>
+  <div class="progress-text"><span id="p-cur">Question 1</span><span id="p-tot"></span></div>
+</div>
+<div class="score-badge">Score: <span id="score-disp">0</span> / <span id="score-tot"></span></div>
+<div class="q-wrap">
+  <div class="q-card" id="q-card">
+    <div class="q-num" id="q-num"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">Next Question →</button>
+  </div>
+</div>
+<div class="result" id="result">
+  <div class="result-box">
+    <div class="result-emoji" id="r-emoji"></div>
+    <div class="result-title">Quiz Complete!</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-btns">
+      <button class="btn-retry" onclick="restartQuiz()">↺ Try Again</button>
+      <a class="btn-home" href="index.html">⌂ All Subjects</a>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"q": "During which stage are organ systems most susceptible to disruption?", "opts": ["Embryonic stage", "Fetal stage", "Neonatal stage", "Implantation stage"], "ans": "Embryonic stage"}, {"q": "Somites will develop into:", "opts": ["Skin", "Gut", "Brain", "Heart"], "ans": "Skin"}, {"q": "Trilaminar disc originates from:", "opts": ["Epiblast", "Hypoblast", "Trophoblast", "Inner cell mass"], "ans": "Epiblast"}, {"q": "Hydatidiform complete mole is characterized by:", "opts": ["High HCG", "Low HCG", "Normal HCG", "No HCG"], "ans": "High HCG"}, {"q": "A pregnant woman misses a period at which embryonic time?", "opts": ["End of third week", "End of first week", "End of second week", "Beginning of fourth week"], "ans": "End of third week"}, {"q": "Hormone detected in pregnancy tests:", "opts": ["HCG (Human chorionic gonadotropin)", "LH", "FSH", "Progesterone"], "ans": "HCG (Human chorionic gonadotropin)"}, {"q": "Which phase of menstrual cycle is influenced by estrogen?", "opts": ["Proliferative phase", "Secretory phase", "Menstrual phase", "Luteal phase"], "ans": "Proliferative phase"}, {"q": "Failure in closure of cranial neurospore causes:", "opts": ["Anencephaly", "Spina bifida", "Meningomyelocele", "Encephalocele"], "ans": "Anencephaly"}, {"q": "What forms the inner cell mass during 2nd week?", "opts": ["Trophoblast", "Epiblast", "Hypoblast", "Blastocyst"], "ans": "Trophoblast"}, {"q": "Capacitation is important for:", "opts": ["Fertilization", "Implantation", "Cleavage", "Gastrulation"], "ans": "Fertilization"}, {"q": "Not derived from primitive streak:", "opts": ["Amnioblast", "Mesoderm", "Para axial mesoderm", "Lateral plate mesoderm"], "ans": "Amnioblast"}, {"q": "Bilaminar germ disc is composed of:", "opts": ["Epiblast and hypoblast", "Ectoderm and endoderm", "Mesoderm and ectoderm", "Trophoblast and embryoblast"], "ans": "Epiblast and hypoblast"}, {"q": "Primitive streak appears at:", "opts": ["Third week", "Second week", "Fourth week", "First week"], "ans": "Third week"}, {"q": "Secondary ovum is stopped in which phase?", "opts": ["Prophase 1, Meiosis 2", "Metaphase 2", "Anaphase 1", "Telophase 2"], "ans": "Prophase 1, Meiosis 2"}, {"q": "Which is incorrect about cleavage?", "opts": ["Until 16-cell stage they form loosely arranged clump", "Cells decrease in size", "Total volume stays same", "Zona pellucida is maintained"], "ans": "Until 16-cell stage they form loosely arranged clump"}, {"q": "Secondary yolk sac develops on:", "opts": ["Day 13", "Day 8", "Day 11", "Day 5"], "ans": "Day 13"}, {"q": "Amniotic cavity forms on:", "opts": ["Day 8", "Day 11", "Day 13", "Day 5"], "ans": "Day 8"}, {"q": "Influence hormone during proliferative phase:", "opts": ["Estrogen", "Progesterone", "LH", "FSH"], "ans": "Estrogen"}, {"q": "Formation of chorionic cavity on:", "opts": ["Day 11", "Day 8", "Day 13", "Day 5"], "ans": "Day 11"}, {"q": "3rd week embryo — prenotochordal cells:", "opts": ["Invaginate in primitive node and move cranially in midline to prechordal plate", "Move posteriorly", "Stay in primitive streak", "Form ectoderm"], "ans": "Invaginate in primitive node and move cranially in midline to prechordal plate"}, {"q": "Partial mole karyotype:", "opts": ["69XXY", "46XX", "69XYY", "45X"], "ans": "69XXY"}, {"q": "Fallopian tube also called:", "opts": ["Oviduct", "Uterine tube", "Both A and B", "Mullerian duct"], "ans": "Oviduct"}, {"q": "Fertilization normally occurs in:", "opts": ["Uterine tube", "Uterus", "Ovary", "Vagina"], "ans": "Uterine tube"}, {"q": "On day 9, regarding cleavage — which is incorrect?", "opts": ["Trophoblastic cells over embryoblast pole penetrate between epithelial cells of uterine mucosa", "Blastocyst is still free", "Zona pellucida is shed", "Trophoblast differentiates"], "ans": "Trophoblastic cells over embryoblast pole penetrate between epithelial cells of uterine mucosa"}];
+let questions=[],current=0,score=0,answered=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){questions=shuffle([...ALL_QUESTIONS]);current=0;score=0;document.getElementById('result').classList.remove('show');document.getElementById('q-card').style.display='';document.querySelector('.progress-wrap').style.display='';document.querySelector('.score-badge').style.display='';document.getElementById('score-tot').textContent=questions.length;document.getElementById('p-tot').textContent='of '+questions.length;renderQ();}
+function renderQ(){answered=false;const q=questions[current];document.getElementById('q-num').textContent='Question '+(current+1)+' of '+questions.length;document.getElementById('q-text').textContent=q.q;document.getElementById('score-disp').textContent=score;const pct=(current/questions.length)*100;document.getElementById('pbar').style.width=pct+'%';document.getElementById('p-cur').textContent='Question '+(current+1);const optDiv=document.getElementById('options');optDiv.innerHTML='';const opts=shuffle([...q.opts]);opts.forEach(opt=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;btn.onclick=()=>selectOpt(btn,opt,q.ans,opts);optDiv.appendChild(btn);});const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';const nb=document.getElementById('next-btn');nb.className='next-btn';nb.textContent=current===questions.length-1?'See Results 🎯':'Next Question →';}
+function selectOpt(btn,chosen,answer,opts){if(answered)return;answered=true;const all=document.querySelectorAll('.opt');all.forEach(b=>b.disabled=true);const fb=document.getElementById('feedback');if(chosen===answer){btn.classList.add('correct');score++;document.getElementById('score-disp').textContent=score;fb.textContent='✓ Correct!';fb.className='feedback ok show';}else{btn.classList.add('wrong');fb.textContent='✗ Incorrect. Correct answer: '+answer;fb.className='feedback bad show';all.forEach(b=>{if(b.textContent===answer)b.classList.add('reveal');});};document.getElementById('next-btn').classList.add('show');}
+function nextQ(){current++;if(current>=questions.length){showResult();}else{const card=document.getElementById('q-card');card.style.animation='none';card.offsetHeight;card.style.animation='';renderQ();}}
+function showResult(){document.getElementById('q-card').style.display='none';document.querySelector('.progress-wrap').style.display='none';document.querySelector('.score-badge').style.display='none';const pct=Math.round((score/questions.length)*100);document.getElementById('r-score').textContent=score+' / '+questions.length;document.getElementById('r-sub').textContent=pct+'% — '+getRemark(pct);document.getElementById('r-emoji').textContent=pct>=80?'🏆':pct>=60?'👏':pct>=40?'📚':'💪';document.getElementById('result').classList.add('show');document.getElementById('pbar').style.width='100%';}
+function getRemark(p){if(p>=90)return'Outstanding! Mastery level!';if(p>=80)return'Excellent work!';if(p>=70)return'Great job!';if(p>=60)return'Good, keep reviewing!';if(p>=40)return'Keep studying, you got this!';return"More practice needed — you'll get there!";}
+function restartQuiz(){startQuiz();}
+startQuiz();
+</script>
+</body>
+</html>
